@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><
+    <meta charset="UTF-8">
+    <title>In số nguyên tố</title>
+</head>
+<body>
+    <script>
+        // nhập số lượng nguyên tố cần in ra
+        let numbers = parseInt(prompt("Nhập số lượng nguyên tố cần in ra:"));
+
+        // Khai báo biến đếm
+        let count = 0;
+
+        // bắt đầu kiểm tra từ số 2
+        let N = 2;
+        document.write("<h3>Các số nguyên tố đầu tiên là:</h3>");
+
+        // vòng lặp để tìm số nguyên tố
+        while (count < numbers) {
+            let isPrime = true;
+
+            // kiểm tra xem N có phải là số nguyên tố không
+            for (let i = 2; i <= Math.sqrt(N); i++) {
+                if (N % i === 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+                // Nếu N là số nguyên tố, in ra và tăng biến đếm
+                if (isPrime) {
+                    document.write(N + " ");
+                    count++;
+                }
+                // Tăng N để kiểm tra số tiếp theo
+                N++;
+        }
+    </script>
+</body>
+</html>
